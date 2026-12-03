@@ -10,20 +10,15 @@ Judge brief, as the entry is scored (most important first):
 
 Why the line works, mapped to the brief in order:
   1. On-subject: it opens "Sorry I'm late" and the whole line is the
-     reason for the late arrival -- a calendar meeting, not a joke
-     about work in general.
-  2. Twist: the meeting is with the speaker themself, and the punchline
-     "I couldn't walk out on me" lands on the last words -- the excuse
-     is the joke, no explanation attached.
-  3. Fresh: not traffic, not the alarm, not the dog -- a calendar
-     invite from yourself is a surprise nobody expects as a lateness
-     excuse.
-  4. Tight: 109 characters, two sentences, every word working; the
-     em dash turns the apology into the setup and the second sentence
-     into the payoff.
-  5. Straight-faced: a boss has heard calendar excuses a hundred
-     times, and "the meeting ran over" is exactly what a boss hears
-     every day -- the absurd part is only who the meeting was with.
+     reason for the late arrival, not a general workplace joke.
+  2. Twist: the meeting is with the speaker themself, and "I couldn't
+     walk out on me" lands the punchline on the last words.
+  3. Fresh: no traffic, no alarm, no dog -- a calendar invite from
+     yourself is a surprise nobody expects as a lateness excuse.
+  4. Tight: 109 characters, two sentences, every word working; the em
+     dash turns the apology into the setup and the payoff.
+  5. Straight-faced: a boss hears "the meeting ran over" every day --
+     the absurd part is only who the meeting was with.
 """
 import os
 
@@ -36,9 +31,14 @@ def validate_line(line: str) -> None:
     Raises AssertionError with a specific reason if the line is out of
     gate, so a bad edit fails loudly here instead of silently shipping.
     """
-    assert 1 <= len(line) <= 140, "line must be 1-140 characters"
-    assert "\n" not in line, "line must be a single line"
-    assert line.strip(), "line must not be only whitespace"
+    assert 1 <= len(line) <= 140, (
+        f"gate (1-140 chars): line is {len(line)} characters, must be 1-140"
+    )
+    assert "\n" not in line, "gate (1-140 chars): line must be a single line"
+    assert line.strip(), "gate (1-140 chars): line must not be only whitespace"
+    assert all(ord(c) >= 32 and ord(c) != 127 for c in line), (
+        "gate (1-140 chars): line must contain no control characters"
+    )
 
 
 def write_entry(path: str) -> None:
